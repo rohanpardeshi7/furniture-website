@@ -9,7 +9,7 @@ export default function Breadcrumb({ title, links = [] }) {
       {/* Background Decorative Pattern (Optional subtle styling) */}
       <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
 
-      <div className="max-w-[1120px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1320px] mx-auto px-6 relative z-10">
         {/* Dynamic Page Title */}
         <h1 className="text-2xl md:text-4xl font-serif font-bold tracking-wide capitalize mb-3 text-white">
           {title}

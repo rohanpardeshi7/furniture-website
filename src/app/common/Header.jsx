@@ -14,94 +14,115 @@ import CartDrawer from "../components/home-components/CartDrawer";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false); // कार्ट ड्रॉअर की स्टेट
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
-    <header className="w-full bg-white relative">
-      {/* 1. TOP BAR (Contact & Login) */}
-      <div className="border-b border-gray-300 text-sm">
-        <div className="max-w-[1120px] mx-auto flex justify-between items-center p-3 text-black">
-          <h1>Contact us 24/7: +91-9781234560 / furniture@gmail.com</h1>
-          <h1 className="cursor-pointer hover:text-[#c09578]">Login/Register</h1>
-        </div>
-      </div>
+    <>
+      <header className="w-full bg-white relative">
+        {/* 1. TOP BAR (Contact & Login) */}
+        <div className="border-b border-gray-300 text-sm bg-white">
+  <div className="max-w-[1120px] mx-auto flex justify-between items-center p-3 text-black">
+    
+    {/* Left Side: Contact Info in one line */}
+    <div className="flex items-center gap-1">
+      <h1>Contact us 24/7: +91-9781234560</h1>
+      <span className="text-gray-400">/</span>
+      <h1>furniture@gmail.com</h1>
+    </div>
+    
+    {/* Right Side: Login & Register side-by-side */}
+    <div className="flex items-center gap-4">
+      <h1 className="cursor-pointer hover:text-[#c09578]">
+        <Link href="/login">Login</Link>
+      </h1>
+      <span className="text-gray-300">|</span>
+      <h1 className="cursor-pointer hover:text-[#c09578]">
+        <Link href="/register">Register</Link>
+      </h1>
+    </div>
 
-      {/* 2. MAIN HEADER (Logo, Search, Cart Icons) */}
-      <div className="shadow-sm">
-        <div className="max-w-[1120px] mx-auto py-4 px-6 flex items-center justify-between">
-          {/* Logo */}
-          <div className="w-[150px] flex-shrink-0">
-            <Link href="/">
-              <img
-                src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/company-profile/logo/cccfbdab-3bec-439f-88b9-5694698cd302-1670132652.png"
-                alt="Company Logo"
-                className="max-h-full max-w-full object-contain"
-              />
-            </Link>
-          </div>
+  </div>
+</div>
 
-          {/* Hamburger for mobile */}
-          <div className="md:hidden">
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              {mobileMenuOpen ? (
-                <IoClose className="text-2xl text-gray-700" />
-              ) : (
-                <IoMenu className="text-2xl text-gray-700" />
-              )}
-            </button>
-          </div>
-
-          {/* Desktop Icons & Search Bar */}
-          <div className="hidden md:flex items-center space-x-6 flex-grow justify-end">
-            {/* Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search product..."
-                className="pl-4 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400"
-              />
-              <IoSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />
+        {/* 2. MAIN HEADER (Logo, Search, Cart Icons) */}
+        <div className="shadow-sm">
+          <div className="max-w-[1120px] mx-auto py-4 px-6 flex items-center justify-between">
+            {/* Logo */}
+            <div className="w-[150px] flex-shrink-0">
+              <Link href="/">
+                <img
+                  src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/company-profile/logo/cccfbdab-3bec-439f-88b9-5694698cd302-1670132652.png"
+                  alt="Company Logo"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </Link>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center space-x-4">
-              <button className="p-2 rounded-full hover:bg-gray-100">
-                <IoHeartOutline className="text-2xl text-gray-700" />
+            {/* Hamburger for mobile */}
+            <div className="md:hidden">
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                {mobileMenuOpen ? (
+                  <IoClose className="text-2xl text-gray-700" />
+                ) : (
+                  <IoMenu className="text-2xl text-gray-700" />
+                )}
               </button>
+            </div>
 
-              {/* यहाँ क्लिक करने पर साइड कार्ट खुलेगा */}
-              <button
-                onClick={() => setIsCartOpen(true)}
-                className="p-2 rounded-full hover:bg-gray-100 focus:outline-none"
-              >
-                <IoCartOutline className="text-2xl text-gray-700" />
-              </button>
+            {/* Desktop Icons & Search Bar */}
+            <div className="hidden md:flex items-center space-x-6 flex-grow justify-end">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search product..."
+                  className="pl-4 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400"
+                />
+                <IoSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />
+              </div>
 
-              {/* यहाँ प्राइस पर क्लिक करने से भी कार्ट खुलेगा */}
-              <div className="relative group">
+              <div className="flex items-center space-x-4">
+                <button className="p-2 rounded-full hover:bg-gray-100">
+                  <IoHeartOutline className="text-2xl text-gray-700" />
+                </button>
+
                 <button
                   onClick={() => setIsCartOpen(true)}
-                  className="flex items-center space-x-1 px-4 py-2 border border-gray-300 rounded-md bg-gray-50 hover:bg-gray-100 focus:outline-none"
+                  className="p-2 rounded-full hover:bg-gray-100 focus:outline-none"
                 >
-                  <span className="text-gray-700 font-semibold">Rs. 0.00</span>
-                  <IoChevronDown className="text-gray-500 text-sm" />
+                  <IoCartOutline className="text-2xl text-gray-700" />
                 </button>
+
+                <div className="relative group">
+                  <button
+                    onClick={() => setIsCartOpen(true)}
+                    className="flex items-center space-x-1 px-4 py-2 border border-gray-300 rounded-md bg-gray-50 hover:bg-gray-100 focus:outline-none"
+                  >
+                    <span className="text-gray-700 font-semibold">Rs. 0.00</span>
+                    <IoChevronDown className="text-gray-500 text-sm" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* 3. NAVIGATION BAR (Home, Living, Sofa, Pages) */}
-      <nav className="bg-white border-b border-gray-300 shadow-sm flex">
+      {/* 3. NAVIGATION BAR: 💥 इसे header से बाहर निकाल दिया और sticky top-0 कर दिया */}
+      <nav className="bg-white border-b border-gray-300 shadow-sm flex sticky top-0 z-50">
         <div className="max-w-[1120px] mx-auto px-6 w-full">
           <ul
-            className={`flex flex-col md:flex-row md:justify-center md:items-center md:space-x-8 text-[15px] font-medium text-black py-4 ${mobileMenuOpen ? "block" : "hidden md:flex"
-              }`}
+            className={`flex flex-col md:flex-row md:justify-center md:items-center md:space-x-8 text-[15px] font-medium text-black py-4 ${
+              mobileMenuOpen ? "block" : "hidden md:flex"
+            }`}
           >
             <Link href="/">
               <li className="cursor-pointer text-[#c09578] font-bold py-2 md:py-0">
                 Home
+              </li>
+            </Link>
+            <Link href="/products">
+              <li className="cursor-pointer text-[#c09578] font-bold py-2 md:py-0">
+                Products
               </li>
             </Link>
 
@@ -110,7 +131,6 @@ export default function Header() {
               <div className="flex items-center gap-1">
                 Living <IoIosArrowDown />
               </div>
-              {/* Senior Tip: Added -left-1/2 md:left-1/2 md:-translate-x-1/2 to keep the mega menu perfectly centered under the link */}
               <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-full mt-0 w-[600px] p-6 bg-white shadow-xl rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out z-50 grid grid-cols-3 gap-6 border border-gray-100">
                 <div>
                   <h3 className="font-bold mb-2 text-gray-900">TABLES</h3>
@@ -201,6 +221,6 @@ export default function Header() {
 
       {/* 4. SIDE CART OVERLAY DRAWER */}
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-    </header>
+    </>
   );
 }
