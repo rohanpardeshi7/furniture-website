@@ -33,7 +33,7 @@ export default function RegisterPage() {
           <>
             {/* Step 1: Registration Form */}
             <div className="text-center">
-              <h2 className="text-3xl font-serif font-bold text-gray-900 tracking-wide">Register</h2>
+              <h2 className="text-3xl font-serif font-bold text-gray-900 tracking-wide">Registration</h2>
               <p className="text-xs text-gray-400 mt-2">Create your account to start shopping.</p>
             </div>
 

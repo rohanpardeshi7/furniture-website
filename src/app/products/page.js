@@ -10,7 +10,7 @@ export default function ProductListing() {
 
     return (
         <div className="w-full bg-white py-12 px-4 md:px-6">
-            <div className="max-w-[1120px] mx-auto">
+            <div className="max-w-[1320px] mx-auto">
 
                 {/* Main Breadcrumb Title */}
                 <div className="text-center mb-8">
